@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditoria de Recibos - Azure AI</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <header>
+        <h1>Auditoria de <span>Recibos</span></h1>
+        <div class="subtitle">Processamento de documentos fiscais acionado por inteligência artificial da Azure</div>
+      </header>
+
+      <div class="grid">
+        
+        <form id="uploadForm" class="upload-section" enctype="multipart/form-data">
+          <div class="upload-area">
+            <input
+              type="file"
+              id="recibo"
+              name="arquivo"
+              accept="image/*"
+              required
+            />
+            <h3>Selecione a imagem do recibo</h3>
+            <p>Arraste o arquivo ou clique para explorar</p>
+          </div>
+          
+          <img id="preview" src="#" alt="Preview do Recibo" />
+
+          <button type="submit" id="btnEnviar" class="btn">Analisar na Azure</button>
+          
+          <div class="loader" id="loader">
+            Processando documento na nuvem...
+          </div>
+        </form>
+
+        <div class="results-panel" id="resultadoCard" style="display: none;">
+          <h3>Resultados da Extração</h3>
+          
+          <div class="results-data">
+            <div class="resultado-item">
+              <strong>Fornecedor</strong>
+              <span id="resFornecedor">-</span>
+            </div>
+            <div class="resultado-item">
+              <strong>Data da Compra</strong>
+              <span id="resData">-</span>
+            </div>
+            <div class="resultado-item">
+              <strong>Total a Reembolsar</strong>
+              <span id="resTotal">-</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
